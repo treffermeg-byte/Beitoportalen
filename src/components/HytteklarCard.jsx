@@ -40,7 +40,7 @@ export default function HytteklarCard({
       {/* BAKGRUNNSBILDE + OVERLAY */}
       <div
         className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: "url('/Bitihorn.jpg')" }}
+        style={{ backgroundImage: "url('/valdresflye.jpg')" }}
       />
       <div className="absolute inset-0 bg-gradient-to-br from-blue-950/75 via-indigo-950/65 to-slate-950/75" />
 
