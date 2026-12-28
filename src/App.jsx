@@ -15,115 +15,84 @@ import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
 
 export default function App() {
-  const beitoWeather = useWeather(
-    61.249,
-    8.906
-  );
+  // Værdata
+  const beitoWeather = useWeather(61.249, 8.906);
 
-  const loenWeather = useWeather(
-    61.873,
-    6.857
-  );
+  // Beholdes midlertidig for HytteklarCard
+  const loenWeather = useWeather(61.873, 6.857);
 
-  const beitoForecast = useForecast(
-    61.249,
-    8.906
-  );
-
-  const loenForecast = useForecast(
-    61.873,
-    6.857
-  );
+  // Værprognoser
+  const beitoForecast = useForecast(61.249, 8.906);
+  const bygdinForecast = useForecast(61.334, 8.796);
 
   return (
     <div className="min-h-screen bg-slate-300">
       <div className="max-w-7xl mx-auto p-6">
 
-        <h1 className="text-5xl font-bold mb-2">
-          🏔️ Fjellportalen
-        </h1>
+        {/* HEADER */}
+        <header className="mb-6">
+          <h1 className="text-5xl font-bold mb-2">
+            🏔️ Beitoportalen
+          </h1>
 
-        <p className="text-slate-600 mb-6">
-Vær, fjelloverganger, heisstatus, fjellturer,
-langrenn, buss og kameraer samlet på ett sted.
-        </p>
+          <p className="text-slate-600">
+            Din digitale fjellguide til Beitostølen,
+            Valdresflye og Bygdin. Vær, føreforhold,
+            fjellturer og opplevelser samlet på ett sted.
+          </p>
+        </header>
 
-        <div className="mb-4">
+        {/* VÆR AKKURAT NÅ */}
+        <section className="mb-6">
           <HytteklarCard
             beitoWeather={beitoWeather}
             loenWeather={loenWeather}
           />
-        </div>
+        </section>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
+        {/* VÆRPROGNOSER */}
+        <section className="grid md:grid-cols-2 gap-6 mb-6">
+
           <ForecastCard
             title="📍 Beitostølen - 4 dagers prognose"
             forecast={beitoForecast}
           />
 
           <ForecastCard
-            title="📍 Bødal - 4 dagers prognose"
-            forecast={loenForecast}
+            title="📍 Bygdin - 4 dagers prognose"
+            forecast={bygdinForecast}
           />
-        </div>
 
-        <div className="mb-4">
+        </section>
+
+        {/* FJELLOVERGANGER */}
+        <section className="mb-6">
           <FjellovergangerCard />
-        </div>
+        </section>
 
-        <div className="mb-4">
+        {/* HEISSTATUS */}
+        <section className="mb-6">
           <HeisStatusCard />
-        </div>
+        </section>
 
-        <div className="mb-4">
+        {/* BUSS */}
+        <section className="mb-6">
           <BussCard />
-        </div>
+        </section>
 
-<div className="mb-4">
-  <LangrennCard />
-</div>
+        {/* LANGRENN */}
+        <section className="mb-6">
+          <LangrennCard />
+        </section>
 
-<div className="mb-4">
-  <FjellturerCard />
-</div>
-        
+        {/* FJELLTURER */}
+        <section className="mb-6">
+          <FjellturerCard />
+        </section>
 
-        {/* Bødal + Beitostølen Info */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-6">
+        {/* BEITOSTØLEN INFO */}
+        <section className="mb-6">
 
-          {/* Vann Bødal */}
-          <div
-            className="relative rounded-3xl overflow-hidden shadow-xl"
-            style={{
-              backgroundImage: "url('/vann.jpg')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          >
-            <div className="absolute inset-0 bg-black/50"></div>
-
-            <div className="relative p-8 text-white">
-              <h2 className="text-3xl font-bold mb-3">
-                💧 Stenging av vann i Bødal
-              </h2>
-
-              <p className="text-white/90 mb-6">
-                Video som viser hvordan vannet
-                stenges ved avreise fra hytta.
-              </p>
-
-              <a
-                href="https://youtu.be/DSvmFjCCIcA"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition"
-              >
-                ▶ Se video
-              </a>
-            </div>
-          </div>
-
-          {/* Beitostølen Info */}
           <div
             className="relative rounded-3xl overflow-hidden shadow-xl"
             style={{
@@ -135,6 +104,7 @@ langrenn, buss og kameraer samlet på ett sted.
             <div className="absolute inset-0 bg-black/60"></div>
 
             <div className="relative p-8 text-white">
+
               <h2 className="text-3xl font-bold mb-3">
                 🏔️ Beitostølen Info
               </h2>
@@ -177,33 +147,43 @@ langrenn, buss og kameraer samlet på ett sted.
             </div>
           </div>
 
-        </div>
+        </section>
 
-        <div className="mb-6">
+        {/* WEBKAMERAER */}
+        <section className="mb-6">
           <CameraSection />
-        </div>
+        </section>
 
-        <div className="mb-6">
+        {/* PANORAMA */}
+        <section className="mb-6">
           <PanoramaCard />
-        </div>
+        </section>
 
-        <div className="mb-6">
+        {/* BEITOSTØLEN VIDEO */}
+        <section className="mb-6">
           <BeitoVideoCard />
-        </div>
+        </section>
 
-        <div className="mb-6">
+        {/* BUTIKKER */}
+        <section className="mb-6">
           <ButikkerCard />
-        </div>
+        </section>
 
-<div className="mb-6">
-  <SteaksBonesCard />
-</div>
+        {/* RESTAURANTER */}
+        <section className="mb-6">
+          <SteaksBonesCard />
+        </section>
 
+        {/* FOOTER */}
+        <footer className="mt-10 border-t border-slate-400 pt-4">
+          <p className="text-slate-600 text-sm">
+            © {new Date().getFullYear()} Beitoportalen
+          </p>
 
-        
-        <p className="text-slate-600 mb-6">
-          Siden er laget av: Øyvind André Mathisen
-        </p>
+          <p className="text-slate-600 text-sm mt-1">
+            Siden er laget av Øyvind André Mathisen
+          </p>
+        </footer>
 
       </div>
     </div>
