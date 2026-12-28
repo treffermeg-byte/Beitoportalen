@@ -40,39 +40,6 @@ export default function CameraSection() {
           </div>
         </div>
 
-        <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
-          <img
-            src="https://kamera.atlas.vegvesen.no/api/images/3000010_1"
-            alt="Fosnes"
-            className="w-full h-48 object-cover"
-          />
-          <div className="p-3 font-semibold">
-            📸 Fosnes
-          </div>
-        </div>
-
-        <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
-          <img
-            src="https://kamera.atlas.vegvesen.no/api/images/3000864_1"
-            alt="Ospeli bru"
-            className="w-full h-48 object-cover"
-          />
-          <div className="p-3 font-semibold">
-            📸 Ospeli bru
-          </div>
-        </div>
-
-        <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
-          <img
-            src="https://kamera.atlas.vegvesen.no/api/images/1429008_1"
-            alt="Kvitenova"
-            className="w-full h-48 object-cover"
-          />
-          <div className="p-3 font-semibold">
-            📸 Kvitenova
-          </div>
-        </div>
-
       </div>
     </div>
   );
