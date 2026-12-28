@@ -6,7 +6,6 @@ import BussCard from "./components/BussCard";
 import LangrennCard from "./components/LangrennCard";
 import FjellturerCard from "./components/FjellturerCard";
 import CameraSection from "./components/CameraSection";
-import PanoramaCard from "./components/PanoramaCard";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
@@ -88,73 +87,9 @@ export default function App() {
           <FjellturerCard />
         </section>
 
-        {/* BEITOSTØLEN INFO */}
-        <section className="mb-6">
-
-          <div
-            className="relative rounded-3xl overflow-hidden shadow-xl"
-            style={{
-              backgroundImage: "url('/Beitoheis.jpg')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-            }}
-          >
-            <div className="absolute inset-0 bg-black/60"></div>
-
-            <div className="relative p-8 text-white">
-
-              <h2 className="text-3xl font-bold mb-3">
-                🏔️ Beitostølen Info
-              </h2>
-
-              <p className="text-white/90 mb-6">
-                Informasjon ved ankomst,
-                praktiske tips og avreise.
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-
-                <a
-                  href="/Annkomst Beitostølen.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-2xl bg-green-600 hover:bg-green-700 font-semibold transition"
-                >
-                  🏡 Ankomst
-                </a>
-
-                <a
-                  href="/Beitopratisk.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 font-semibold transition"
-                >
-                  ℹ️ Praktisk info
-                </a>
-
-                <a
-                  href="/avreise.jpg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-3 rounded-2xl bg-amber-600 hover:bg-amber-700 font-semibold transition"
-                >
-                  👋 Avreise
-                </a>
-
-              </div>
-            </div>
-          </div>
-
-        </section>
-
         {/* WEBKAMERAER */}
         <section className="mb-6">
           <CameraSection />
-        </section>
-
-        {/* PANORAMA */}
-        <section className="mb-6">
-          <PanoramaCard />
         </section>
 
         {/* BEITOSTØLEN VIDEO */}
