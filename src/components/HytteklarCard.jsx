@@ -17,20 +17,12 @@ function getWeatherEmoji(symbolCode) {
 
 export default function HytteklarCard({
   beitoWeather,
-  loenWeather,
+  bygdinWeather,
 }) {
-  const beitoSun = useSunTimes(
-    61.25,
-    8.92
-  );
+  const beitoSun = useSunTimes(61.25, 8.92);
+  const bygdinSun = useSunTimes(61.334, 8.796);
 
-  const loenSun = useSunTimes(
-    61.873,
-    6.857
-  );
-
-  const [liftStatus, setLiftStatus] =
-    useState(null);
+  const [liftStatus, setLiftStatus] = useState(null);
 
   useEffect(() => {
     async function loadStatus() {
@@ -39,23 +31,21 @@ export default function HytteklarCard({
           "https://api.fnugg.no/get/resort/15"
         );
 
-        const data =
-          await response.json();
+        if (!response.ok) {
+          throw new Error("Kunne ikke hente heisstatus");
+        }
+
+        const data = await response.json();
 
         setLiftStatus({
-          resortOpen:
-            data?._source?.resort_open,
-          liftsOpen:
-            data?._source?.lifts?.open ?? 0,
-          liftsTotal:
-            data?._source?.lifts?.count ?? 0,
-          slopesOpen:
-            data?._source?.slopes?.open ?? 0,
-          slopesTotal:
-            data?._source?.slopes?.count ?? 0,
+          resortOpen: data?._source?.resort_open,
+          liftsOpen: data?._source?.lifts?.open ?? 0,
+          liftsTotal: data?._source?.lifts?.count ?? 0,
+          slopesOpen: data?._source?.slopes?.open ?? 0,
+          slopesTotal: data?._source?.slopes?.count ?? 0,
         });
       } catch (error) {
-        console.error(error);
+        console.error("Feil ved henting av heisstatus:", error);
       }
     }
 
@@ -63,22 +53,19 @@ export default function HytteklarCard({
   }, []);
 
   const beitoStatusText =
-    liftStatus?.resortOpen
+    liftStatus?.resortOpen == null
+      ? "⚪ Ukjent"
+      : liftStatus.resortOpen
       ? "🟢 Åpen"
       : "🔴 Stengt";
-
-  const loenStatusText =
-    "🟢 Åpen";
 
   return (
     <div className="grid lg:grid-cols-2 gap-6">
 
       {/* BEITOSTØLEN */}
-
       <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl p-6 shadow">
 
         <div className="flex justify-between items-start mb-6">
-
           <div>
             <h2 className="text-3xl font-bold">
               🎿 Beitostølen
@@ -94,11 +81,10 @@ export default function HytteklarCard({
               Temperatur
             </div>
 
-            <div className="text-7xl font-black leading-none">
+            <div className="text-6xl font-black leading-none">
               {beitoWeather?.temp ?? "--"}°
             </div>
           </div>
-
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -107,11 +93,8 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌤️ Vær
             </div>
-
             <div className="text-3xl">
-              {getWeatherEmoji(
-                beitoWeather?.symbolCode
-              )}
+              {getWeatherEmoji(beitoWeather?.symbolCode)}
             </div>
           </div>
 
@@ -119,7 +102,6 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               💨 Vind
             </div>
-
             <div className="text-xl font-bold">
               {beitoWeather?.wind ?? "--"} m/s
             </div>
@@ -129,7 +111,6 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌅 Soloppgang
             </div>
-
             <div className="text-xl font-bold">
               {beitoSun?.sunrise ?? "--:--"}
             </div>
@@ -139,7 +120,6 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌇 Solnedgang
             </div>
-
             <div className="text-xl font-bold">
               {beitoSun?.sunset ?? "--:--"}
             </div>
@@ -149,10 +129,8 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🚠 Heiser åpne
             </div>
-
             <div className="text-xl font-bold">
-              {liftStatus?.liftsOpen ?? "--"}
-              /
+              {liftStatus?.liftsOpen ?? "--"}/
               {liftStatus?.liftsTotal ?? "--"}
             </div>
           </div>
@@ -161,31 +139,26 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               ⛷️ Nedfarter åpne
             </div>
-
             <div className="text-xl font-bold">
-              {liftStatus?.slopesOpen ?? "--"}
-              /
+              {liftStatus?.slopesOpen ?? "--"}/
               {liftStatus?.slopesTotal ?? "--"}
             </div>
           </div>
 
         </div>
-
       </div>
 
-      {/* LOEN */}
-
+      {/* BYGDIN */}
       <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-3xl p-6 shadow">
 
         <div className="flex justify-between items-start mb-6">
-
           <div>
             <h2 className="text-3xl font-bold">
-              🏞️ Loen
+              🏔️ Bygdin
             </h2>
 
             <div className="mt-2 font-semibold">
-              🚠 Skylift {loenStatusText}
+              🌊 Fjellområdet ved Bygdin
             </div>
           </div>
 
@@ -194,11 +167,10 @@ export default function HytteklarCard({
               Temperatur
             </div>
 
-            <div className="text-7xl font-black leading-none">
-              {loenWeather?.temp ?? "--"}°
+            <div className="text-6xl font-black leading-none">
+              {bygdinWeather?.temp ?? "--"}°
             </div>
           </div>
-
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -207,11 +179,8 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌤️ Vær
             </div>
-
             <div className="text-3xl">
-              {getWeatherEmoji(
-                loenWeather?.symbolCode
-              )}
+              {getWeatherEmoji(bygdinWeather?.symbolCode)}
             </div>
           </div>
 
@@ -219,9 +188,8 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               💨 Vind
             </div>
-
             <div className="text-xl font-bold">
-              {loenWeather?.wind ?? "--"} m/s
+              {bygdinWeather?.wind ?? "--"} m/s
             </div>
           </div>
 
@@ -229,9 +197,8 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌅 Soloppgang
             </div>
-
             <div className="text-xl font-bold">
-              {loenSun?.sunrise ?? "--:--"}
+              {bygdinSun?.sunrise ?? "--:--"}
             </div>
           </div>
 
@@ -239,34 +206,22 @@ export default function HytteklarCard({
             <div className="text-xs opacity-80">
               🌇 Solnedgang
             </div>
-
             <div className="text-xl font-bold">
-              {loenSun?.sunset ?? "--:--"}
+              {bygdinSun?.sunset ?? "--:--"}
             </div>
           </div>
 
-          <div className="bg-white/10 rounded-2xl p-3">
+          <div className="bg-white/10 rounded-2xl p-3 col-span-2">
             <div className="text-xs opacity-80">
-              🚠 Skylift
+              🚢 M/B Bitihorn
             </div>
 
-            <div className="text-lg font-bold">
-              {loenStatusText}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🕒 Siste retur
-            </div>
-
-            <div className="text-xl font-bold">
-              22:30
+            <div className="text-lg font-bold mt-1">
+              Rutetider og informasjon kommer
             </div>
           </div>
 
         </div>
-
       </div>
 
     </div>
