@@ -8,6 +8,7 @@ export default function BussCard() {
         backgroundPosition: "center",
       }}
     >
+
       {/* Gradient overlay */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/20" />
 
