@@ -1,4 +1,4 @@
-import { useFjelloverganger } from "../hooks/useFjelloverganger";
+import { useFjelloverganger } from "../Hooks/useFjelloverganger";
 
 function renderStatusBadge(item, laster) {
   if (laster) {
