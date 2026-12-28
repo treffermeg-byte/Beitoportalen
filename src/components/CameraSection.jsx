@@ -62,6 +62,17 @@ export default function CameraSection() {
           </div>
         </div>
 
+        <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
+          <img
+            src="https://cdn.norwaylive.tv/snapshots/250beb48-48c9-4b4e-8260-852a90a690e6/kam1utsnitt1.jpg"
+            alt="NorwayLive"
+            className="w-full h-48 object-cover"
+          />
+          <div className="p-3 font-semibold">
+            📸 NorwayLive
+          </div>
+        </div>
+
       </div>
     </div>
   );
