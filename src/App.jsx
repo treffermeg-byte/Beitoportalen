@@ -43,10 +43,10 @@ export default function App() {
           <HytteklarCard beitoWeather={beitoWeather} />
         </section>
 
-        {/* VÆRPROGNOSER */}
+{/* VÆRPROGNOSER */}
         <section className="mb-6">
           <ForecastCard
-            title="📍 Beitostølen - 4 dagers prognose"
+            title="📍4 dagers prognose"
             forecast={beitoForecast}
           />
         </section>
