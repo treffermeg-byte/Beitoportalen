@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useFjelloverganger() {
+export function useFjelloverganger() {
   const [overganger, setOverganger] = useState([
     { id: "valdresflye", navn: "Valdresflye", veg: "Fv. 51", status: "Laster...", farge: "gra" },
     { id: "filefjell", navn: "Filefjell", veg: "E16", status: "Laster...", farge: "gra" },
@@ -43,3 +43,5 @@ export default function useFjelloverganger() {
 
   return { overganger, sistOppdatert, laster, oppdater: hentStatus };
 }
+
+export default useFjelloverganger;
