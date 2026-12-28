@@ -6,10 +6,10 @@ import BussCard from "./components/BussCard";
 import LangrennCard from "./components/LangrennCard";
 import FjellturerCard from "./components/FjellturerCard";
 import CameraSection from "./components/CameraSection";
+import ValdresCard from "./components/ValdresCard";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
-import ValdresCard from "./components/ValdresCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
@@ -17,11 +17,9 @@ import useForecast from "./Hooks/useForecast";
 export default function App() {
   // Værdata
   const beitoWeather = useWeather(61.249, 8.906);
-  const bygdinWeather = useWeather(61.334, 8.796);
 
-  // Værprognoser
+  // Værprognose
   const beitoForecast = useForecast(61.249, 8.906);
-  const bygdinForecast = useForecast(61.334, 8.796);
 
   return (
     <div className="min-h-screen bg-slate-300">
@@ -34,33 +32,23 @@ export default function App() {
           </h1>
 
           <p className="text-slate-600">
-            Din digitale fjellguide til Beitostølen,
-            Valdresflye og Bygdin. Vær, føreforhold,
+            Din digitale fjellguide til Beitostølen og
+            Valdresflye. Vær, føreforhold,
             fjellturer og opplevelser samlet på ett sted.
           </p>
         </header>
 
         {/* VÆR AKKURAT NÅ */}
         <section className="mb-6">
-          <HytteklarCard
-            beitoWeather={beitoWeather}
-            bygdinWeather={bygdinWeather}
-          />
+          <HytteklarCard beitoWeather={beitoWeather} />
         </section>
 
         {/* VÆRPROGNOSER */}
-        <section className="grid md:grid-cols-2 gap-6 mb-6">
-
+        <section className="mb-6">
           <ForecastCard
             title="📍 Beitostølen - 4 dagers prognose"
             forecast={beitoForecast}
           />
-
-          <ForecastCard
-            title="📍 Bygdin - 4 dagers prognose"
-            forecast={bygdinForecast}
-          />
-
         </section>
 
         {/* FJELLOVERGANGER */}
@@ -73,21 +61,16 @@ export default function App() {
           <HeisStatusCard />
         </section>
 
-        {/* VALDRES */}
-       <section className="mb-6">
-       <ValdresCard />
-       </section>
-        
+        {/* BUSS */}
+        <section className="mb-6">
+          <BussCard />
+        </section>
+
         {/* LANGRENN */}
         <section className="mb-6">
           <LangrennCard />
         </section>
 
-        {/* BUSS */}
-        <section className="mb-6">
-          <BussCard />
-        </section>
-        
         {/* FJELLTURER */}
         <section className="mb-6">
           <FjellturerCard />
@@ -96,6 +79,11 @@ export default function App() {
         {/* WEBKAMERAER */}
         <section className="mb-6">
           <CameraSection />
+        </section>
+
+        {/* VALDRES */}
+        <section className="mb-6">
+          <ValdresCard />
         </section>
 
         {/* BEITOSTØLEN VIDEO */}
