@@ -1,229 +1,58 @@
-import { useEffect, useState } from "react";
-import useSunTimes from "../Hooks/useSunTimes";
+export default function HytteklarCard({ beitoWeather }) {
+  const weather = beitoWeather?.data ?? beitoWeather;
 
-function getWeatherEmoji(symbolCode) {
-  if (!symbolCode) return "❔";
+  const temp =
+    weather?.temperature ??
+    weather?.air_temperature ??
+    weather?.temp ??
+    null;
 
-  if (symbolCode.includes("clearsky")) return "☀️";
-  if (symbolCode.includes("fair")) return "🌤️";
-  if (symbolCode.includes("partlycloudy")) return "⛅";
-  if (symbolCode.includes("cloudy")) return "☁️";
-  if (symbolCode.includes("rain")) return "🌧️";
-  if (symbolCode.includes("snow")) return "❄️";
-  if (symbolCode.includes("fog")) return "🌫️";
+  const wind =
+    weather?.wind_speed ??
+    weather?.windSpeed ??
+    weather?.wind ??
+    null;
 
-  return "🌤️";
-}
-
-export default function HytteklarCard({
-  beitoWeather,
-  bygdinWeather,
-}) {
-  const beitoSun = useSunTimes(61.25, 8.92);
-  const bygdinSun = useSunTimes(61.334, 8.796);
-
-  const [liftStatus, setLiftStatus] = useState(null);
-
-  useEffect(() => {
-    async function loadStatus() {
-      try {
-        const response = await fetch(
-          "https://api.fnugg.no/get/resort/15"
-        );
-
-        if (!response.ok) {
-          throw new Error("Kunne ikke hente heisstatus");
-        }
-
-        const data = await response.json();
-
-        setLiftStatus({
-          resortOpen: data?._source?.resort_open,
-          liftsOpen: data?._source?.lifts?.open ?? 0,
-          liftsTotal: data?._source?.lifts?.count ?? 0,
-          slopesOpen: data?._source?.slopes?.open ?? 0,
-          slopesTotal: data?._source?.slopes?.count ?? 0,
-        });
-      } catch (error) {
-        console.error("Feil ved henting av heisstatus:", error);
-      }
-    }
-
-    loadStatus();
-  }, []);
-
-  const beitoStatusText =
-    liftStatus?.resortOpen == null
-      ? "⚪ Ukjent"
-      : liftStatus.resortOpen
-      ? "🟢 Åpen"
-      : "🔴 Stengt";
+  const summary =
+    weather?.summary ??
+    weather?.description ??
+    weather?.condition ??
+    "Oppdatert værvarsel for Beitostølen";
 
   return (
-    <div className="grid lg:grid-cols-2 gap-6">
-
-      {/* BEITOSTØLEN */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl p-6 shadow">
-
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <h2 className="text-3xl font-bold">
-              🎿 Beitostølen
-            </h2>
-
-            <div className="mt-2 font-semibold">
-              🚠 Heiser {beitoStatusText}
-            </div>
-          </div>
-
-          <div className="text-right">
-            <div className="text-xs opacity-75">
-              Temperatur
-            </div>
-
-            <div className="text-6xl font-black leading-none">
-              {beitoWeather?.temp ?? "--"}°
-            </div>
-          </div>
+    <div className="bg-white rounded-3xl p-6 shadow">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">
+            ☀️ Vær akkurat nå – Beitostølen
+          </h2>
+          <p className="text-slate-600 mt-1">{summary}</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="flex items-center gap-6">
+          {temp !== null && (
+            <div className="text-right">
+              <div className="text-xs uppercase tracking-wide text-slate-500">
+                Temperatur
+              </div>
+              <div className="text-3xl font-bold text-slate-900">
+                {typeof temp === "number" ? `${Math.round(temp)}°C` : temp}
+              </div>
+            </div>
+          )}
 
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌤️ Vær
+          {wind !== null && (
+            <div className="text-right">
+              <div className="text-xs uppercase tracking-wide text-slate-500">
+                Vind
+              </div>
+              <div className="text-xl font-semibold text-slate-800">
+                {typeof wind === "number" ? `${wind} m/s` : wind}
+              </div>
             </div>
-            <div className="text-3xl">
-              {getWeatherEmoji(beitoWeather?.symbolCode)}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              💨 Vind
-            </div>
-            <div className="text-xl font-bold">
-              {beitoWeather?.wind ?? "--"} m/s
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌅 Soloppgang
-            </div>
-            <div className="text-xl font-bold">
-              {beitoSun?.sunrise ?? "--:--"}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌇 Solnedgang
-            </div>
-            <div className="text-xl font-bold">
-              {beitoSun?.sunset ?? "--:--"}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🚠 Heiser åpne
-            </div>
-            <div className="text-xl font-bold">
-              {liftStatus?.liftsOpen ?? "--"}/
-              {liftStatus?.liftsTotal ?? "--"}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              ⛷️ Nedfarter åpne
-            </div>
-            <div className="text-xl font-bold">
-              {liftStatus?.slopesOpen ?? "--"}/
-              {liftStatus?.slopesTotal ?? "--"}
-            </div>
-          </div>
-
+          )}
         </div>
       </div>
-
-      {/* BYGDIN */}
-      <div className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-3xl p-6 shadow">
-
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <h2 className="text-3xl font-bold">
-              🏔️ Bygdin
-            </h2>
-
-            <div className="mt-2 font-semibold">
-              🌊 Fjellområdet ved Bygdin
-            </div>
-          </div>
-
-          <div className="text-right">
-            <div className="text-xs opacity-75">
-              Temperatur
-            </div>
-
-            <div className="text-6xl font-black leading-none">
-              {bygdinWeather?.temp ?? "--"}°
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌤️ Vær
-            </div>
-            <div className="text-3xl">
-              {getWeatherEmoji(bygdinWeather?.symbolCode)}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              💨 Vind
-            </div>
-            <div className="text-xl font-bold">
-              {bygdinWeather?.wind ?? "--"} m/s
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌅 Soloppgang
-            </div>
-            <div className="text-xl font-bold">
-              {bygdinSun?.sunrise ?? "--:--"}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3">
-            <div className="text-xs opacity-80">
-              🌇 Solnedgang
-            </div>
-            <div className="text-xl font-bold">
-              {bygdinSun?.sunset ?? "--:--"}
-            </div>
-          </div>
-
-          <div className="bg-white/10 rounded-2xl p-3 col-span-2">
-            <div className="text-xs opacity-80">
-              🚢 M/B Bitihorn
-            </div>
-
-            <div className="text-lg font-bold mt-1">
-              Rutetider og informasjon kommer
-            </div>
-          </div>
-
-        </div>
-      </div>
-
     </div>
   );
 }
