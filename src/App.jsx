@@ -16,9 +16,7 @@ import useForecast from "./Hooks/useForecast";
 
 export default function App() {
   // Værdata
-  const bygdinWeather = useWeather(61.334, 8.796);
-
-  // Beholdes midlertidig for HytteklarCard
+  const beitoWeather = useWeather(61.249, 8.906);
   const bygdinWeather = useWeather(61.334, 8.796);
 
   // Værprognoser
