@@ -17,6 +17,7 @@ export function useFjelloverganger() {
       if (!response.ok) throw new Error("API-feil");
       const data = await response.json();
 
+      
       if (data.overganger) {
         setOverganger(data.overganger);
         setSistOppdatert(data.oppdatert);
