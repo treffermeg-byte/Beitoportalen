@@ -9,6 +9,7 @@ import CameraSection from "./components/CameraSection";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
+import ValdresCard from "./components/ValdresCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
@@ -72,16 +73,21 @@ export default function App() {
           <HeisStatusCard />
         </section>
 
-        {/* BUSS */}
-        <section className="mb-6">
-          <BussCard />
-        </section>
-
+        {/* VALDRES */}
+       <section className="mb-6">
+       <ValdresCard />
+       </section>
+        
         {/* LANGRENN */}
         <section className="mb-6">
           <LangrennCard />
         </section>
 
+        {/* BUSS */}
+        <section className="mb-6">
+          <BussCard />
+        </section>
+        
         {/* FJELLTURER */}
         <section className="mb-6">
           <FjellturerCard />
