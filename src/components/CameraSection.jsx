@@ -69,7 +69,7 @@ export default function CameraSection() {
             className="w-full h-48 object-cover"
           />
           <div className="p-3 font-semibold">
-            📸 NorwayLive
+            📸 Olabakken
           </div>
         </div>
 
