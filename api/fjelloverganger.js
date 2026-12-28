@@ -1,11 +1,76 @@
+const OVERGANGER_CONFIG = [
+  {
+    id: "valdresflye",
+    navn: "Valdresflye",
+    veg: "Fv. 51",
+    sok: ["valdresflye", "valdresflya"],
+  },
+  {
+    id: "filefjell",
+    navn: "Filefjell",
+    veg: "E16",
+    sok: ["filefjell"],
+  },
+  {
+    id: "hemsedalsfjellet",
+    navn: "Hemsedalsfjellet",
+    veg: "Rv. 52",
+    sok: ["hemsedalsfjellet"],
+  },
+  {
+    id: "sognefjellet",
+    navn: "Sognefjellet",
+    veg: "Fv. 55",
+    sok: ["sognefjellet"],
+  },
+];
+
+function buildFallbackOverganger(statusTekst = "Status midlertidig utilgjengelig – sjekk Vegvesen") {
+  return OVERGANGER_CONFIG.map((ov) => ({
+    id: ov.id,
+    navn: ov.navn,
+    veg: ov.veg,
+    status: statusTekst,
+    farge: "ukjent",
+  }));
+}
+
+function extractRelevantText(xmlText, sokOrd) {
+  const lowerFull = xmlText.toLowerCase();
+  const hasAnyMatch = sokOrd.some((ord) => lowerFull.includes(ord));
+  if (!hasAnyMatch) return "";
+
+  // Prøv å hente ut enkeltmeldinger/blokker som nevner fjellovergangen
+  const blocks = xmlText.split(/<\/(?:situation|record|item|entry)>/i);
+  const matchingBlocks = blocks
+    .filter((block) => {
+      const lowerBlock = block.toLowerCase();
+      return sokOrd.some((ord) => lowerBlock.includes(ord));
+    })
+    .join(" ")
+    .toLowerCase();
+
+  return matchingBlocks || lowerFull;
+}
+
 export default async function handler(req, res) {
+  const oppdatert = new Date().toLocaleTimeString("nb-NO", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 8000);
+
   try {
     const response = await fetch(
       "https://www.vegvesen.no/ws/no/vegvesen/veg/trafikk/v1/situasjon",
       {
         headers: {
           Accept: "application/xml",
+          "User-Agent": "Beitoportalen/1.0",
         },
+        signal: controller.signal,
       }
     );
 
@@ -14,60 +79,46 @@ export default async function handler(req, res) {
     }
 
     const xmlText = await response.text();
-    const lowerXml = xmlText.toLowerCase();
 
-    const overganger = [
-      {
-        id: "valdresflye",
-        navn: "Valdresflye",
-        veg: "Fv. 51",
-        sok: ["valdresflye", "valdresflya"],
-      },
-      {
-        id: "filefjell",
-        navn: "Filefjell",
-        veg: "E16",
-        sok: ["filefjell"],
-      },
-      {
-        id: "hemsedalsfjellet",
-        navn: "Hemsedalsfjellet",
-        veg: "Rv. 52",
-        sok: ["hemsedalsfjellet"],
-      },
-      {
-        id: "sognefjellet",
-        navn: "Sognefjellet",
-        veg: "Fv. 55",
-        sok: ["sognefjellet"],
-      },
-    ];
+    const overganger = OVERGANGER_CONFIG.map((ov) => {
+      const relevantText = extractRelevantText(xmlText, ov.sok);
 
-    const result = overganger.map((ov) => {
-      const harMelding = ov.sok.some((ord) => lowerXml.includes(ord));
+      if (!relevantText) {
+        return {
+          id: ov.id,
+          navn: ov.navn,
+          veg: ov.veg,
+          status: "Ingen aktive meldinger registrert",
+          farge: "gronn",
+        };
+      }
 
-      let status = "Åpen (ingen aktive meldinger)";
-      let farge = "gronn";
+      if (relevantText.includes("stengt") || relevantText.includes("closed")) {
+        return {
+          id: ov.id,
+          navn: ov.navn,
+          veg: ov.veg,
+          status: "Kan være stengt – sjekk detaljer",
+          farge: "rod",
+        };
+      }
 
-      if (harMelding) {
-        if (lowerXml.includes("stengt")) {
-          status = "Kan være stengt – sjekk detaljer";
-          farge = "rod";
-        } else if (lowerXml.includes("kolonne")) {
-          status = "Kolonnekjøring / redusert fremkommelighet";
-          farge = "gul";
-        } else {
-          status = "Aktiv trafikkmelding – sjekk detaljer";
-          farge = "gul";
-        }
+      if (relevantText.includes("kolonne") || relevantText.includes("convoy")) {
+        return {
+          id: ov.id,
+          navn: ov.navn,
+          veg: ov.veg,
+          status: "Kolonnekjøring / redusert fremkommelighet",
+          farge: "gul",
+        };
       }
 
       return {
         id: ov.id,
         navn: ov.navn,
         veg: ov.veg,
-        status,
-        farge,
+        status: "Aktiv trafikkmelding – sjekk detaljer",
+        farge: "gul",
       };
     });
 
@@ -77,16 +128,25 @@ export default async function handler(req, res) {
     );
 
     return res.status(200).json({
-      oppdatert: new Date().toLocaleTimeString("nb-NO", {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      overganger: result,
+      oppdatert,
+      fallback: false,
+      overganger,
     });
   } catch (error) {
     console.error("Feil mot Vegvesen:", error);
-    return res.status(500).json({
+
+    res.setHeader(
+      "Cache-Control",
+      "s-maxage=60, stale-while-revalidate=120"
+    );
+
+    return res.status(200).json({
+      oppdatert,
+      fallback: true,
       error: "Kunne ikke hente live-data fra Statens vegvesen akkurat nå.",
+      overganger: buildFallbackOverganger(),
     });
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
