@@ -45,7 +45,7 @@ export default function BussCard() {
             md:hover:shadow-xl
           "
         >
-          📍 Oslo → Beitostølen / Stryn
+          📍 Oslo? → Beitostølen
         </a>
       </div>
     </div>
