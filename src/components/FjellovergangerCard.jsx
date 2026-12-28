@@ -44,12 +44,20 @@ function renderStatusBadge(item, laster) {
 }
 
 export default function FjellovergangerCard() {
-  const { fjell, laster } = useFjelloverganger("");
+  const { fjell, sistOppdatert, laster } = useFjelloverganger("");
   const safeFjell = Array.isArray(fjell) ? fjell : [];
 
   return (
     <div className="bg-white rounded-3xl p-6 shadow">
-      <h2 className="text-2xl font-bold mb-6">🚧 Fjelloverganger</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <h2 className="text-2xl font-bold">🚧 Fjelloverganger</h2>
+
+        {sistOppdatert && (
+          <span className="text-sm text-slate-500 font-medium">
+            🕒 Sist oppdatert: {sistOppdatert}
+          </span>
+        )}
+      </div>
 
       {safeFjell.length === 0 ? (
         <div className="text-slate-600 font-medium">
