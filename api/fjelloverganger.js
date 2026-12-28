@@ -2,35 +2,58 @@ const OVERGANGER_CONFIG = [
   {
     id: "valdresflye",
     navn: "Valdresflye",
+    vei: "Fv. 51",
     veg: "Fv. 51",
+    emoji: "🏔️",
+    bilde: "/valdresflye.jpg",
+    url: "https://www.vegvesen.no/trafikk/fjelloverganger/91146625?lat=61.41113&lng=8.81777&zoom=11.23",
     sok: ["valdresflye", "valdresflya"],
   },
   {
-    id: "filefjell",
-    navn: "Filefjell",
-    veg: "E16",
-    sok: ["filefjell"],
+    id: "gardli-bygdin",
+    navn: "Gardli - Bygdin",
+    vei: "Fv. 51",
+    veg: "Fv. 51",
+    emoji: "⛰️",
+    bilde: "/Bygdin.jpg",
+    url: "https://www.vegvesen.no/trafikk/fjelloverganger/1017193000?lat=61.30068&lng=8.83064&zoom=12.4",
+    sok: ["gardli", "bygdin"],
   },
   {
     id: "hemsedalsfjellet",
     navn: "Hemsedalsfjellet",
+    vei: "Rv. 52",
     veg: "Rv. 52",
-    sok: ["hemsedalsfjellet"],
+    emoji: "❄️",
+    bilde: "/hemsedalsfjellet.jpg",
+    url: "https://www.vegvesen.no/trafikk/",
+    sok: ["hemsedalsfjellet", "hemsedal"],
   },
   {
-    id: "sognefjellet",
-    navn: "Sognefjellet",
-    veg: "Fv. 55",
-    sok: ["sognefjellet"],
+    id: "tyin-eidsbugarden",
+    navn: "Tyin - Eidsbugarden",
+    vei: "Fv. 252",
+    veg: "Fv. 252",
+    emoji: "🌨️",
+    bilde: "/tyin-eidsbugarden.jpg",
+    url: "https://www.vegvesen.no/trafikk/fjelloverganger/91127006?",
+    sok: ["tyin", "eidsbugarden"],
   },
 ];
 
-function buildFallbackOverganger(statusTekst = "Status midlertidig utilgjengelig – sjekk Vegvesen") {
+function buildFallbackOverganger(
+  statusTekst = "Status midlertidig utilgjengelig – sjekk Vegvesen"
+) {
   return OVERGANGER_CONFIG.map((ov) => ({
     id: ov.id,
     navn: ov.navn,
+    vei: ov.vei,
     veg: ov.veg,
-    status: statusTekst,
+    emoji: ov.emoji,
+    bilde: ov.bilde,
+    url: ov.url,
+    status: "unknown",
+    statusTekst,
     farge: "ukjent",
   }));
 }
@@ -40,7 +63,6 @@ function extractRelevantText(xmlText, sokOrd) {
   const hasAnyMatch = sokOrd.some((ord) => lowerFull.includes(ord));
   if (!hasAnyMatch) return "";
 
-  // Prøv å hente ut enkeltmeldinger/blokker som nevner fjellovergangen
   const blocks = xmlText.split(/<\/(?:situation|record|item|entry)>/i);
   const matchingBlocks = blocks
     .filter((block) => {
@@ -87,8 +109,13 @@ export default async function handler(req, res) {
         return {
           id: ov.id,
           navn: ov.navn,
+          vei: ov.vei,
           veg: ov.veg,
-          status: "Ingen aktive meldinger registrert",
+          emoji: ov.emoji,
+          bilde: ov.bilde,
+          url: ov.url,
+          status: "open",
+          statusTekst: "Ingen aktive meldinger registrert",
           farge: "gronn",
         };
       }
@@ -97,8 +124,13 @@ export default async function handler(req, res) {
         return {
           id: ov.id,
           navn: ov.navn,
+          vei: ov.vei,
           veg: ov.veg,
-          status: "Kan være stengt – sjekk detaljer",
+          emoji: ov.emoji,
+          bilde: ov.bilde,
+          url: ov.url,
+          status: "closed",
+          statusTekst: "Kan være stengt – sjekk detaljer",
           farge: "rod",
         };
       }
@@ -107,8 +139,13 @@ export default async function handler(req, res) {
         return {
           id: ov.id,
           navn: ov.navn,
+          vei: ov.vei,
           veg: ov.veg,
-          status: "Kolonnekjøring / redusert fremkommelighet",
+          emoji: ov.emoji,
+          bilde: ov.bilde,
+          url: ov.url,
+          status: "restricted",
+          statusTekst: "Kolonnekjøring / redusert fremkommelighet",
           farge: "gul",
         };
       }
@@ -116,8 +153,13 @@ export default async function handler(req, res) {
       return {
         id: ov.id,
         navn: ov.navn,
+        vei: ov.vei,
         veg: ov.veg,
-        status: "Aktiv trafikkmelding – sjekk detaljer",
+        emoji: ov.emoji,
+        bilde: ov.bilde,
+        url: ov.url,
+        status: "restricted",
+        statusTekst: "Aktiv trafikkmelding – sjekk detaljer",
         farge: "gul",
       };
     });
