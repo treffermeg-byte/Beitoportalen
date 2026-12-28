@@ -46,7 +46,7 @@ export default function App() {
 {/* VÆRPROGNOSER */}
         <section className="mb-6">
           <ForecastCard
-            title="📍4 dagers prognose"
+            title="4 dagers prognose"
             forecast={beitoForecast}
           />
         </section>
