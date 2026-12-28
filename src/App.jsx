@@ -16,10 +16,10 @@ import useForecast from "./Hooks/useForecast";
 
 export default function App() {
   // Værdata
-  const beitoWeather = useWeather(61.249, 8.906);
+  const bygdinWeather = useWeather(61.334, 8.796);
 
   // Beholdes midlertidig for HytteklarCard
-  const loenWeather = useWeather(61.873, 6.857);
+  const bygdinWeather = useWeather(61.334, 8.796);
 
   // Værprognoser
   const beitoForecast = useForecast(61.249, 8.906);
@@ -46,7 +46,7 @@ export default function App() {
         <section className="mb-6">
           <HytteklarCard
             beitoWeather={beitoWeather}
-            loenWeather={loenWeather}
+            bygdinWeather={bygdinWeather}
           />
         </section>
 
