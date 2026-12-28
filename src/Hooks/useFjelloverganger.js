@@ -1,70 +1,45 @@
 import { useEffect, useState } from "react";
 
-const INITIAL_FJELL = [
-  {
-    id: "valdresflye",
-    navn: "Valdresflye",
-    emoji: "🏔️",
-    vei: "FV51",
-    bilde: "/valdresflye.jpg",
-    url: "https://www.vegvesen.no/trafikk/fjelloverganger/91146625?lat=61.41113&lng=8.81777&zoom=11.23",
-    status: "unknown",
-    statusTekst: "Sjekk live veistatus",
-  },
-  {
-    id: "tyin-eidsbugarden",
-    navn: "Tyin–Eidsbugarden",
-    emoji: "❄️",
-    vei: "FV252",
-    bilde: "/tyin-eidsbugarden.jpg",
-    url: "https://www.vegvesen.no/trafikk/fjelloverganger/91127006?lat=61.30333&lng=8.26492&zoom=11.32",
-    status: "unknown",
-    statusTekst: "Sjekk live veistatus",
-  },
-];
+export default function useFjelloverganger() {
+  const [overganger, setOverganger] = useState([
+    { id: "valdresflye", navn: "Valdresflye", veg: "Fv. 51", status: "Laster...", farge: "gra" },
+    { id: "filefjell", navn: "Filefjell", veg: "E16", status: "Laster...", farge: "gra" },
+    { id: "hemsedalsfjellet", navn: "Hemsedalsfjellet", veg: "Rv. 52", status: "Laster...", farge: "gra" },
+    { id: "sognefjellet", navn: "Sognefjellet", veg: "Fv. 55", status: "Laster...", farge: "gra" },
+  ]);
+  const [sistOppdatert, setSistOppdatert] = useState(null);
+  const [laster, setLaster] = useState(false);
 
-export function useFjelloverganger(endpointUrl = "") {
-  const [fjell, setFjell] = useState(INITIAL_FJELL);
-  const [laster, setLaster] = useState(Boolean(endpointUrl));
+  async function hentStatus() {
+    setLaster(true);
+    try {
+      const response = await fetch("/api/fjelloverganger");
+      if (!response.ok) throw new Error("API-feil");
+      const data = await response.json();
+
+      if (data.overganger) {
+        setOverganger(data.overganger);
+        setSistOppdatert(data.oppdatert);
+      }
+    } catch (error) {
+      console.error("Feil ved henting av fjelloverganger:", error);
+      setOverganger((prev) =>
+        prev.map((o) => ({
+          ...o,
+          status: "Sjekk Vegvesen trafikk",
+          farge: "gra",
+        }))
+      );
+    } finally {
+      setLaster(false);
+    }
+  }
 
   useEffect(() => {
-    if (!endpointUrl) {
-      setLaster(false);
-      return;
-    }
-
-    let aktiv = true;
-
-    async function hentStatus() {
-      setLaster(true);
-      try {
-        const res = await fetch(endpointUrl);
-        if (!res.ok) throw new Error("Kunne ikke hente veistatus");
-
-        const data = await res.json();
-        if (!aktiv || !Array.isArray(data.items)) return;
-
-        setFjell((prev) =>
-          prev.map((item) => {
-            const treff = data.items.find(
-              (d) => d.id === item.id || d.vei === item.vei
-            );
-            return treff ? { ...item, ...treff } : item;
-          })
-        );
-      } catch {
-        // Beholder trygg fallback ved feil eller CORS
-      } finally {
-        if (aktiv) setLaster(false);
-      }
-    }
-
     hentStatus();
+    const interval = setInterval(hentStatus, 5 * 60 * 1000);
+    return () => clearInterval(interval);
+  }, []);
 
-    return () => {
-      aktiv = false;
-    };
-  }, [endpointUrl]);
-
-  return { fjell, laster };
+  return { overganger, sistOppdatert, laster, oppdater: hentStatus };
 }
