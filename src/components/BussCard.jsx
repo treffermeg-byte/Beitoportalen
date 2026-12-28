@@ -17,7 +17,7 @@ export default function BussCard() {
         </h2>
 
         <p className="text-slate-100 text-sm mb-4">
-          Planlegg buss til Beitostølen eller Stryn via Entur.
+          Planlegg buss til Beitostølen via Entur.
         </p>
 
         <a
