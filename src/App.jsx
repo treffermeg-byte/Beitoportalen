@@ -4,6 +4,7 @@ import FjellovergangerCard from "./components/FjellovergangerCard";
 import HeisStatusCard from "./components/HeisStatusCard";
 import BussCard from "./components/BussCard";
 import LangrennCard from "./components/LangrennCard";
+import ValdresCard from "./components/ValdresCard";
 import FjellturerCard from "./components/FjellturerCard";
 import CameraSection from "./components/CameraSection";
 import BeitoVideoCard from "./components/BeitoVideoCard";
@@ -62,10 +63,10 @@ export default function App() {
         </div>
 
         <div className="mb-4">
-        <ValdresCard />
+          <ValdresCard />
         </div>
-        
-         <div className="mb-4">
+
+        <div className="mb-4">
           <FjellturerCard />
         </div>
 
@@ -76,7 +77,7 @@ export default function App() {
         <div className="mb-6">
           <BeitoVideoCard />
         </div>
-        
+
         <div className="mb-4">
           <BussCard />
         </div>
