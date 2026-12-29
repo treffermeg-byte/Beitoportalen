@@ -1,14 +1,13 @@
 export default function InnendorsCard() {
   return (
     <div className="relative overflow-hidden rounded-3xl shadow-lg text-white bg-slate-800">
-      {/* Lysere bakgrunnsbilde */}
+      {/* Bakgrunnsbilde (/spa.jpg) med lysere toning */}
       <img
         src="/spa.jpg"
         alt=""
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-80 pointer-events-none"
       />
-      {/* Lett toning så teksten fortsatt står godt frem */}
       <div className="absolute inset-0 bg-slate-950/35 pointer-events-none" />
 
       <div className="relative z-10 p-5 md:p-6 space-y-4">
@@ -117,41 +116,32 @@ export default function InnendorsCard() {
               </div>
             </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
-          <div className="rounded-2xl border border-white/25 bg-slate-950/65 backdrop-blur-[2px] p-4 flex flex-col justify-between gap-3">
-            <div>
-              <h3 className="font-bold text-base text-white">
+          {/* FEEL24 TRENINGSSENTER */}
+          <div className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-white/25 bg-slate-950/65 backdrop-blur-[2px] p-3.5 items-start sm:items-center">
+            <img
+              src="/feel.jpg"
+              alt="Feel24 Treningssenter"
+              className="w-full sm:w-32 h-28 sm:h-24 object-cover rounded-xl shrink-0"
+            />
+            <div className="flex-1 min-w-0">
+              <h3 className="font-bold text-lg text-white">
                 💪 Feel24 Treningssenter
               </h3>
               <p className="text-sm text-white/95 mt-1 leading-relaxed">
                 Åpent fra kl. 05:00 til 24:00 alle dager – 365 dager i året.
               </p>
+              <div className="flex flex-wrap gap-2 mt-3">
+                <a
+                  href="https://feel24.no/treningssentre/treningssenter-beitostolen/beitostolen"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-xl bg-white text-slate-950 hover:bg-slate-100 px-3.5 py-1.5 text-xs font-semibold transition"
+                >
+                  Se Feel24 Beitostølen →
+                </a>
+              </div>
             </div>
-
-            <div>
-              <a
-                href="https://feel24.no/treningssentre/treningssenter-beitostolen/beitostolen"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-xl bg-white text-slate-950 hover:bg-slate-100 px-3.5 py-1.5 text-xs font-semibold transition"
-              >
-                Se Feel24 Beitostølen →
-              </a>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-dashed border-white/35 bg-slate-950/60 backdrop-blur-[2px] p-4 space-y-1.5">
-            <h3 className="font-bold text-base text-white">
-              ✨ Flere innendørsforslag du kan legge til
-            </h3>
-            <ul className="text-sm text-white/95 space-y-1 list-disc list-inside">
-              <li>Kafébesøk, varm sjokolade eller lunsj i sentrum</li>
-              <li>Bretttspill/lesestund i peisestue eller hotellobby</li>
-              <li>Lokale utstillinger, galleri eller kirke-/kulturarrangementer</li>
-              <li>Etter-tur-mat og middag på restauranter på Beitostølen</li>
-            </ul>
           </div>
         </div>
       </div>
