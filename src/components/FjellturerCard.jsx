@@ -1,45 +1,19 @@
-export default function FjellturerCard() {
-  const turer = [
-    { navn: "🥾 Synshorn", bilde: "/Synshorn.jpg" },
-    { navn: "🥾 Bitihorn", bilde: "/Bitihorn.jpg" },
-    { navn: "🥾 Knutshøe", bilde: "/Knutshøe.jpg" },
-    { navn: "🚵🥾 Slettefjellet", bilde: "/Slettefjell.jpg" },
-    { navn: "🥾 Besseggen", bilde: "/Besseggen.jpg" },
-    { navn: "🚵 Øyangen rundt", bilde: "/Øyangen.jpg" },
-  ];
-
-  return (
-    <div
-      className="rounded-2xl overflow-hidden shadow-md text-white"
-      style={{
-        backgroundImage: "url('/Sko.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+<div className="grid grid-cols-2 gap-2.5 mt-3">
+  {turer.map((tur) => (
+    <a
+      key={tur.navn}
+      href={tur.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3.5 py-2.5 flex items-center justify-between gap-2 transition"
     >
-      <div className="bg-black/50 p-5">
-        <h2 className="mb-4 text-xl font-bold">
-          🥾 Fjellturer ved Beitostølen
-        </h2>
-
-        <div className="space-y-2">
-          {turer.map((tur) => (
-            <a
-              key={tur.navn}
-              href={tur.bilde}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block rounded-lg bg-white/10 px-3 py-2 transition hover:bg-white/20"
-            >
-              {tur.navn}
-            </a>
-          ))}
-        </div>
-
-        <p className="mt-3 text-sm text-slate-200">
-          Klikk på en tur for å åpne turinformasjon.
-        </p>
-      </div>
-    </div>
-  );
-}
+      <span className="text-sm sm:text-base font-semibold flex items-center gap-2">
+        <span>{tur.ikon}</span>
+        <span>{tur.navn}</span>
+      </span>
+      <span className="text-white/70 group-hover:translate-x-0.5 transition-transform">
+        →
+      </span>
+    </a>
+  ))}
+</div>
