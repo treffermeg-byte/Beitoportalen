@@ -1,57 +1,37 @@
-const TURER = [
-  {
-    navn: "Synshorn",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-  {
-    navn: "Bitihorn",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-  {
-    navn: "Knutshøe",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-  {
-    navn: "Slettefjellet",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-  {
-    navn: "Besseggen",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-  {
-    navn: "Øyangen rundt",
-    ikon: "🥾",
-    url: "https://www.visitbeitostolen.no/stories/turstier/",
-  },
-];
+export default function FjellturerCard() {
+  const turer = [
+    { navn: "🥾 Synshorn", bilde: "/Synshorn.jpg" },
+    { navn: "🥾 Bitihorn", bilde: "/Bitihorn.jpg" },
+    { navn: "🥾 Knutshøe", bilde: "/Knutshøe.jpg" },
+    { navn: "🚵 Slettefjellet", bilde: "/Slettefjell.jpg" },
+    { navn: "🥾 Besseggen", bilde: "/Besseggen.jpg" },
+    { navn: "🚵 Øyangen rundt", bilde: "/Øyangen.jpg" },
+  ];
 
-export default function FjellturerCard({ turer = TURER }) {
   return (
-    <div className="relative rounded-3xl overflow-hidden shadow-lg border border-slate-400 p-5 md:p-6 text-white bg-gradient-to-br from-slate-800 via-emerald-950 to-slate-900">
-      <div className="relative z-10">
-        <h2 className="text-2xl md:text-3xl font-bold">
+    <div
+      className="rounded-2xl overflow-hidden shadow-md text-white"
+      style={{
+        backgroundImage: "url('/Sko.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      <div className="bg-black/50 p-5">
+        <h2 className="mb-3 text-xl font-bold">
           🥾 Fjellturer ved Beitostølen
         </h2>
 
-        <div className="grid grid-cols-2 gap-2.5 mt-3">
+        <div className="grid grid-cols-2 gap-2.5">
           {turer.map((tur) => (
             <a
               key={tur.navn}
-              href={tur.url}
+              href={tur.bilde}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3.5 py-2.5 flex items-center justify-between gap-2 transition"
+              className="group flex items-center justify-between gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm sm:text-base font-medium transition hover:bg-white/20"
             >
-              <span className="text-sm sm:text-base font-semibold flex items-center gap-2">
-                <span>{tur.ikon}</span>
-                <span>{tur.navn}</span>
-              </span>
+              <span>{tur.navn}</span>
               <span className="text-white/70 group-hover:translate-x-0.5 transition-transform">
                 →
               </span>
@@ -59,7 +39,7 @@ export default function FjellturerCard({ turer = TURER }) {
           ))}
         </div>
 
-        <p className="text-xs text-white/80 mt-3">
+        <p className="mt-3 text-xs sm:text-sm text-slate-200">
           Klikk på en tur for å åpne turinformasjon.
         </p>
       </div>
