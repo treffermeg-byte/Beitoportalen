@@ -24,10 +24,6 @@ export default function ButikkerOgMatCard() {
       navn: "🍲 Jotunstogo",
       url: "https://jotunstogo.no/",
     },
-    {
-      navn: "🍺 Kjeldarn Pub",
-      url: "https://beito.com/en/restaurant/kjeldarn-pub/",
-    },
   ];
 
   const butikker = [
@@ -48,6 +44,14 @@ export default function ButikkerOgMatCard() {
       note: "⚠️ Stengt tirsdager",
       highlight: true,
       url: "https://www.google.com/maps/place/Vinmonopolet/@61.2465657,8.9097345,129m/data=!3m1!1e3!4m6!3m5!1s0x461545180ae7f4d9:0x6ea60ac8b18eb8ee!8m2!3d61.2464696!4d8.9107248!16s%2Fg%2F12mkqyy5q?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+    },
+    {
+      navn: "🍺 Kjeldarn Pub",
+      url: "https://beito.com/en/restaurant/kjeldarn-pub/",
+    },
+    {
+      navn: "🍻 Bryggerihuset",
+      url: "https://business.untappd.com/app/boards/35444?page=1",
     },
   ];
 
