@@ -26,11 +26,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-300">
       <div className="max-w-7xl mx-auto p-6">
-        <h1 className="text-5xl font-bold mb-2">🏔️ Fjellportalen</h1>
+        <h1 className="text-5xl font-bold mb-2">🏔️ Beitoportalen</h1>
 
         <p className="text-slate-600 mb-6">
-          Vær, fjelloverganger, heisstatus, fjellturer, langrenn, buss og
-          kameraer samlet på ett sted.
+          Din digitale fjellguide til Beitostølen og Valdresflye. Vær,
+          føreforhold, fjellturer og opplevelser samlet på ett sted.
         </p>
 
         <div className="mb-4">
