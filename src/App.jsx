@@ -93,7 +93,7 @@ export default function App() {
         </div>
 
         <p className="text-slate-600 mb-6">
-          Siden er laget av: Øyvind André Mathisen
+          ©2027 Siden er laget av: Øyvind André Mathisen
         </p>
       </div>
     </div>
