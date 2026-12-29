@@ -26,8 +26,7 @@ export default function HeisStatusCard({
             <span>⛷️ Nedfarter: {slopesCount}</span>
           </div>
           <p className="text-xs text-white/80 mt-1">
-            Tallene gjelder Beitostølen og Raudalen samlet.
-          </p>
+            </p>
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
