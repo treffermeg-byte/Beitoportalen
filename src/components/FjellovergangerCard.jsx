@@ -7,10 +7,22 @@ export default function FjellovergangerCard() {
       url: "https://www.vegvesen.no/trafikk/fjelloverganger/91146625?lat=61.41104&lng=8.81768&zoom=10",
     },
     {
-      navn: "Strynefjellet",
-      vei: "Rv. 15",
-      bilde: "/strynfjellet.jpg",
-      url: "https://www.vegvesen.no/trafikk/fjelloverganger/91163580?lat=61.98501&lng=7.53564&zoom=10.31",
+      navn: "Gardli - Bygdin",
+      vei: "Fv. 51",
+      bilde: "/Bygdin.jpg",
+      url: "https://www.vegvesen.no/trafikk/",
+    },
+    {
+      navn: "Værskei - Lenningen",
+      vei: "Fv. 251",
+      bilde: "/lenningen.jpg",
+      url: "https://www.vegvesen.no/trafikk/",
+    },
+    {
+      navn: "Tyin - Eidsbugarden",
+      vei: "Fv. 252",
+      bilde: "/tyin-eidsbugarden.jpg",
+      url: "https://www.vegvesen.no/trafikk/",
     },
   ];
 
