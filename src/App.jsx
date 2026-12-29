@@ -11,6 +11,7 @@ import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
 import BeredskapCard from "./components/BeredskapCard";
+import InnendorsCard from "./components/InnendorsCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
@@ -95,7 +96,10 @@ export default function App() {
         <div className="mb-6">
           <SteaksBonesCard />
         </div>
-
+<div className="mb-6">
+  <InnendorsCard />
+</div>
+        
 <div className="mb-6">
   <BeredskapCard />
 </div>
