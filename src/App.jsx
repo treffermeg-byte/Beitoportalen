@@ -10,8 +10,8 @@ import CameraSection from "./components/CameraSection";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
-import BeredskapCard from "./components/BeredskapCard";
 import InnendorsCard from "./components/InnendorsCard";
+import BeredskapCard from "./components/BeredskapCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
@@ -19,14 +19,10 @@ import useHeisStatus from "./Hooks/useHeisStatus";
 
 export default function App() {
   const beitoWeather = useWeather(61.249, 8.906);
-  const loenWeather = useWeather(61.873, 6.857);
-
   const beitoForecast = useForecast(61.249, 8.906);
-  const loenForecast = useForecast(61.873, 6.857);
 
   const { status, lastUpdated } = useHeisStatus();
 
-  
   return (
     <div className="min-h-screen bg-slate-300">
       <div className="max-w-7xl mx-auto p-6">
@@ -38,22 +34,13 @@ export default function App() {
         </p>
 
         <div className="mb-4">
-          <HytteklarCard
-            beitoWeather={beitoWeather}
-            loenWeather={loenWeather}
-            status={status}
-          />
+          <HytteklarCard beitoWeather={beitoWeather} status={status} />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-6">
+        <div className="mb-6">
           <ForecastCard
             title="📍 Beitostølen - 4 dagers prognose"
             forecast={beitoForecast}
-          />
-
-          <ForecastCard
-            title="📍 Bødal - 4 dagers prognose"
-            forecast={loenForecast}
           />
         </div>
 
@@ -96,14 +83,14 @@ export default function App() {
         <div className="mb-6">
           <SteaksBonesCard />
         </div>
-<div className="mb-6">
-  <InnendorsCard />
-</div>
-        
-<div className="mb-6">
-  <BeredskapCard />
-</div>
-       
+
+        <div className="mb-6">
+          <InnendorsCard />
+        </div>
+
+        <div className="mb-6">
+          <BeredskapCard />
+        </div>
 
         <p className="text-slate-600 mb-6">
           Siden er laget av: Øyvind André Mathisen
