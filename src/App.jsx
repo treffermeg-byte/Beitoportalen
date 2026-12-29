@@ -25,6 +25,7 @@ export default function App() {
 
   const { status, lastUpdated } = useHeisStatus();
 
+  
   return (
     <div className="min-h-screen bg-slate-300">
       <div className="max-w-7xl mx-auto p-6">
