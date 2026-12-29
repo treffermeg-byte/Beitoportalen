@@ -16,6 +16,10 @@ export default function ValdresCard() {
       tittel: "🌲 Turstier",
       url: "https://www.visitbeitostolen.no/stories/turstier/",
     },
+    {
+      tittel: "🏕️ Camping overnatting",
+      url: "https://firstcamp.no/destinasjoner/beitostolen-valdres",
+    },
   ];
 
   const valdresLenker = [
