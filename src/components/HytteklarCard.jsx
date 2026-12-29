@@ -50,7 +50,7 @@ export default function HytteklarCard({
         <div className="flex items-start justify-between gap-4 mb-6">
           <div>
             <div className="flex items-center gap-3">
-              <span className="text-3xl leading-none">⛸️</span>
+              <span className="text-3xl leading-none">🏔️</span>
               <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
                 Beitostølen
               </h2>
@@ -78,63 +78,38 @@ export default function HytteklarCard({
           </div>
         </div>
 
-        {/* 6 BOKSER */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* 3 SAMMENSATTE RUTER */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
             <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
               <span>⛅</span>
-              <span>Vær</span>
+              <span>Vær og vind</span>
             </div>
-            <div className="text-3xl leading-none">{weatherIcon}</div>
-          </div>
-
-          <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
-            <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
-              <span>🌬️</span>
-              <span>Vind</span>
-            </div>
-            <div className="text-2xl md:text-3xl font-bold leading-none">
-              {wind}
+            <div className="flex items-center gap-3 text-2xl md:text-3xl font-bold leading-none">
+              <span>{weatherIcon}</span>
+              <span>{wind}</span>
             </div>
           </div>
 
           <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
             <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
               <span>🌅</span>
-              <span>Soloppgang</span>
+              <span>Sol opp/ned</span>
             </div>
             <div className="text-2xl md:text-3xl font-bold leading-none">
-              {sunrise}
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
-            <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
-              <span>🌇</span>
-              <span>Solnedgang</span>
-            </div>
-            <div className="text-2xl md:text-3xl font-bold leading-none">
-              {sunset}
+              {sunrise} / {sunset}
             </div>
           </div>
 
           <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
             <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
               <span>🚡</span>
-              <span>Heiser åpne</span>
+              <span>Heiser / Nedfarter</span>
             </div>
-            <div className="text-2xl md:text-3xl font-bold leading-none">
-              {liftsCount}
-            </div>
-          </div>
-
-          <div className="rounded-2xl bg-white/15 backdrop-blur-sm px-5 py-4 border border-white/15">
-            <div className="flex items-center gap-2 text-sm font-medium text-white/90 mb-2">
-              <span>⛷️</span>
-              <span>Nedfarter åpne</span>
-            </div>
-            <div className="text-2xl md:text-3xl font-bold leading-none">
-              {slopesCount}
+            <div className="flex items-center gap-3 text-2xl md:text-3xl font-bold leading-none">
+              <span>{liftsCount}</span>
+              <span className="text-white/50 font-normal">/</span>
+              <span>{slopesCount}</span>
             </div>
           </div>
         </div>
