@@ -10,6 +10,7 @@ import CameraSection from "./components/CameraSection";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
+import BeredskapCard from "./components/BeredskapCard";
 
 import useWeather from "./Hooks/useWeather";
 import useForecast from "./Hooks/useForecast";
@@ -94,6 +95,11 @@ export default function App() {
           <SteaksBonesCard />
         </div>
 
+// inne i return():
+<div className="mb-6">
+  <BeredskapCard />
+</div>
+        
         <p className="text-slate-600 mb-6">
           Siden er laget av: Øyvind André Mathisen
         </p>
