@@ -6,7 +6,6 @@ import BussCard from "./components/BussCard";
 import LangrennCard from "./components/LangrennCard";
 import FjellturerCard from "./components/FjellturerCard";
 import CameraSection from "./components/CameraSection";
-import PanoramaCard from "./components/PanoramaCard";
 import BeitoVideoCard from "./components/BeitoVideoCard";
 import ButikkerCard from "./components/ButikkerCard";
 import SteaksBonesCard from "./components/SteaksBonesCard";
@@ -76,10 +75,6 @@ export default function App() {
 
         <div className="mb-6">
           <CameraSection />
-        </div>
-
-        <div className="mb-6">
-          <PanoramaCard />
         </div>
 
         <div className="mb-6">
