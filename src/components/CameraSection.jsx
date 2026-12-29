@@ -51,16 +51,6 @@ export default function CameraSection() {
           </div>
         </div>
 
-        <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
-          <img
-            src="https://beito.com/bilde/uppload/Rauddalen.jpg"
-            alt="Raudalen"
-            className="w-full h-48 object-cover"
-          />
-          <div className="p-3 font-semibold">
-            📸 Raudalen
-          </div>
-        </div>
 
         <div className="border border-slate-500 rounded-2xl overflow-hidden bg-slate-100">
           <img
