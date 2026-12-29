@@ -39,6 +39,10 @@ export default function ValdresCard() {
       tittel: "🚵 Sykkelkart",
       url: "https://www.visitbeitostolen.no/kart/",
     },
+    {
+      tittel: "⚡ Elbilading",
+      url: "https://www.visitbeitostolen.no/stories/ladestasjoner-og-hurtigladere-pa-beitostolen/",
+    },
   ];
 
   return (
@@ -98,23 +102,6 @@ export default function ValdresCard() {
               ))}
             </div>
           </div>
-        </div>
-
-        {/* ELBILLADING */}
-        <div className="mt-4 pt-3 border-t border-white/20">
-          <a
-            href="https://www.visitbeitostolen.no/stories/ladestasjoner-og-hurtigladere-pa-beitostolen/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center justify-between gap-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 px-4 py-3 transition"
-          >
-            <span className="font-bold text-base">
-              ⚡ Elbillading på Beitostølen
-            </span>
-            <span className="shrink-0 inline-flex items-center rounded-full bg-white/20 px-3.5 py-1.5 text-xs sm:text-sm font-semibold group-hover:bg-white group-hover:text-slate-900 transition">
-              Se ladere →
-            </span>
-          </a>
         </div>
       </div>
     </div>
