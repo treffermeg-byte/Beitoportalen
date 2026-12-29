@@ -100,8 +100,7 @@ export default function App() {
   <BeredskapCard />
 </div>
        
-        
-// inne i return():
+
         <p className="text-slate-600 mb-6">
           Siden er laget av: Øyvind André Mathisen
         </p>
