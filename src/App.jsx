@@ -40,60 +40,60 @@ export default function App() {
 
         {/* VÆR AKKURAT NÅ */}
         <section className="mb-6">
-          <HytteklarCard beitoWeather={beitoWeather} />
+        <HytteklarCard beitoWeather={beitoWeather} />
         </section>
 
-{/* VÆRPROGNOSER */}
+        {/* VÆRPROGNOSER */}
         <section className="mb-6">
-          <ForecastCard
-            title="4 dagers prognose"
-            forecast={beitoForecast}
-          />
-        </section>
-
-        {/* FJELLOVERGANGER */}
-        <section className="mb-6">
-          <FjellovergangerCard />
+        <ForecastCard
+        title="4 dagers prognose"
+        forecast={beitoForecast}
+        />
         </section>
 
         {/* HEISSTATUS */}
         <section className="mb-6">
-          <HeisStatusCard />
-        </section>
-
-        {/* BUSS */}
-        <section className="mb-6">
-          <BussCard />
+        <HeisStatusCard />
         </section>
 
         {/* LANGRENN */}
         <section className="mb-6">
-          <LangrennCard />
-        </section>
-
-        {/* FJELLTURER */}
-        <section className="mb-6">
-          <FjellturerCard />
-        </section>
-
-        {/* WEBKAMERAER */}
-        <section className="mb-6">
-          <CameraSection />
+        <LangrennCard />
         </section>
 
         {/* VALDRES */}
         <section className="mb-6">
-          <ValdresCard />
+        <ValdresCard />
+        </section>
+        
+        {/* FJELLTURER */}
+        <section className="mb-6">
+        <FjellturerCard />
+        </section>
+
+        {/* WEBKAMERAER */}
+        <section className="mb-6">
+        <CameraSection />
         </section>
 
         {/* BEITOSTØLEN VIDEO */}
         <section className="mb-6">
-          <BeitoVideoCard />
+        <BeitoVideoCard />
+        </section>
+        
+        {/* BUSS */}
+        <section className="mb-6">
+        <BussCard />
+        </section>
+
+        {/* FJELLOVERGANGER */}
+        <section className="mb-6">
+        <FjellovergangerCard />
         </section>
 
         {/* BUTIKKER */}
         <section className="mb-6">
-          <ButikkerCard />
+        <ButikkerCard />
         </section>
 
         {/* RESTAURANTER */}
