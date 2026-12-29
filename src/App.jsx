@@ -96,11 +96,12 @@ export default function App() {
           <SteaksBonesCard />
         </div>
 
-// inne i return():
 <div className="mb-6">
   <BeredskapCard />
 </div>
+       
         
+// inne i return():
         <p className="text-slate-600 mb-6">
           Siden er laget av: Øyvind André Mathisen
         </p>
