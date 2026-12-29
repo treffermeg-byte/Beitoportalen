@@ -54,15 +54,7 @@ export default function App() {
         </div>
 
         <div className="mb-4">
-          <FjellovergangerCard />
-        </div>
-
-        <div className="mb-4">
           <HeisStatusCard status={status} lastUpdated={lastUpdated} />
-        </div>
-
-        <div className="mb-4">
-          <BussCard />
         </div>
 
         <div className="mb-4">
@@ -70,6 +62,10 @@ export default function App() {
         </div>
 
         <div className="mb-4">
+        <ValdresCard />
+        </div>
+        
+         <div className="mb-4">
           <FjellturerCard />
         </div>
 
@@ -79,6 +75,14 @@ export default function App() {
 
         <div className="mb-6">
           <BeitoVideoCard />
+        </div>
+        
+        <div className="mb-4">
+          <BussCard />
+        </div>
+
+        <div className="mb-4">
+          <FjellovergangerCard />
         </div>
 
         <div className="mb-6">
